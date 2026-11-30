@@ -1,3 +1,4 @@
 - [x] Página de vendas ULTRA PRO
 - [x] Imagem da seção "Veja o ULTRA PRO em ação" (enviada pelo cliente)
+- [x] Seção "CONHEÇA O ULTRA PRO NA PRÁTICA" com o vídeo ultrabot.mp4
 - [ ] Links de compra e WhatsApp (aguardando cliente, em src/config/links.ts)

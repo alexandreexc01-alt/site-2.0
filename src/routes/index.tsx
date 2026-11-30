@@ -1,3 +1,4 @@
+import { useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   Megaphone, Smartphone, MessageSquareReply, Filter, CircleDot, Users, Flame, BarChart3, MapPin,
@@ -8,6 +9,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { LINKS } from "@/config/links";
 import robot from "@/assets/robot.png";
 import destaques from "@/assets/recursos-ultra-pro-em-destaque.png.asset.json";
+import video from "@/assets/ultrabot.mp4.asset.json";
+import capa from "@/assets/ultrabot-capa.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -113,6 +116,47 @@ function Mockup() {
   );
 }
 
+function VideoShowcase() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  const start = () => {
+    setPlaying(true);
+    videoRef.current?.play().catch(() => {});
+  };
+
+  return (
+    <div className="w-full max-w-[340px]">
+      <div className="rounded-[2rem] bg-brand p-[3px] shadow-glow">
+        <div className="relative overflow-hidden rounded-[calc(2rem-3px)] bg-deep ring-1 ring-accent/40">
+          <video
+            ref={videoRef}
+            src={video.url}
+            poster={capa.url}
+            controls={playing}
+            playsInline
+            preload="metadata"
+            className="aspect-[9/16] w-full bg-deep object-contain"
+            onPlay={() => setPlaying(true)}
+          />
+          {!playing && (
+            <button
+              type="button"
+              onClick={start}
+              aria-label="Assistir ao vídeo de apresentação do ULTRA PRO"
+              className="absolute inset-0 flex items-center justify-center bg-deep/55 transition hover:bg-deep/35"
+            >
+              <span className="flex h-20 w-20 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-cta">
+                <Play className="ml-1 h-9 w-9" aria-hidden />
+              </span>
+            </button>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Index() {
   return (
     <main className="min-h-screen">
@@ -165,6 +209,22 @@ function Index() {
           <ShieldCheck className="h-4 w-4 shrink-0 text-primary" aria-hidden />
           Campanhas destinadas a contatos que autorizaram o recebimento, conforme as regras do WhatsApp.
         </p>
+      </section>
+
+      <section id="video" className="bg-deep text-deep-foreground">
+        <div className="mx-auto max-w-4xl px-5 py-20">
+          <div className="text-center">
+            <div className="flex items-center justify-center gap-4">
+              <span className="hidden h-0.5 w-16 bg-accent sm:block" />
+              <h2 className="text-2xl font-bold md:text-4xl">CONHEÇA O ULTRA PRO NA PRÁTICA</h2>
+              <span className="hidden h-0.5 w-16 bg-accent sm:block" />
+            </div>
+            <p className="mt-3 text-deep-foreground/90">Veja as ferramentas e conheça o sistema funcionando de verdade.</p>
+          </div>
+          <div className="mt-12 flex justify-center">
+            <VideoShowcase />
+          </div>
+        </div>
       </section>
 
       <section className="bg-secondary py-20">
