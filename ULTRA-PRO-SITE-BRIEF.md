@@ -48,3 +48,15 @@ Criar uma página de vendas moderna, profissional e responsiva para o software U
 - Não publicar o site sem autorização expressa.
 - Mensagens em campanhas devem ser apresentadas como destinadas a contatos que autorizaram o recebimento e em conformidade com as regras aplicáveis do WhatsApp.
 - Antes de concluir, conferir responsividade, acessibilidade básica e funcionamento dos botões.
+
+## Parte 2 — Seção de valorização do produto (nova solicitação)
+- Criar uma nova seção comercial logo abaixo da apresentação em vídeo.
+- Título: **TUDO O QUE VOCÊ PRECISA, EM UM SÓ LUGAR.**
+- Subtítulo: “Tecnologia, organização e ferramentas para facilitar sua rotina.”
+- Objetivo: valorizar o software, transmitir a sensação de produto completo e aumentar o interesse pela compra.
+- Apresentar visualmente recursos: campanhas; automação/respostas automáticas; gerenciamento de contatos; organização; publicação de status; grupos; aquecimento de contas; relatórios; extração Google Maps; atendimento com IA.
+- Design premium: fundo preto/roxo escuro, detalhes violeta neon e verde, cards elegantes com ícones ilustrados, brilhos discretos e animações suaves; responsivo.
+- Oferta exibida: R$ 150,00 por ano, sem mensalidade, preço anterior R$ 450,00 e economia R$ 300,00 (conforme oferta já existente).
+- CTA: **QUERO MEU ULTRA PRO**; reutilizar destino de compra já configurado, se houver.
+- Não duplicar os 10 cards existentes; não alterar vídeo, demais seções ou conteúdo já implementado. Não inventar recursos/promessas. Não publicar.
+- Implementar somente esta seção e mostrar no preview para revisão.
