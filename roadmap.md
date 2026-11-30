@@ -1,3 +1,3 @@
 - [x] Página de vendas ULTRA PRO
-- [ ] Capturas de tela reais (aguardando cliente)
+- [x] Imagem da seção "Veja o ULTRA PRO em ação" (enviada pelo cliente)
 - [ ] Links de compra e WhatsApp (aguardando cliente, em src/config/links.ts)

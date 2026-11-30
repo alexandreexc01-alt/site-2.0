@@ -1,12 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
   Megaphone, Smartphone, MessageSquareReply, Filter, CircleDot, Users, Flame, BarChart3, MapPin,
-  Bot, Check, MessageCircle, ImageIcon, ShieldCheck, Zap, Settings2, Rocket, Play, Home, Headphones,
+  Bot, Check, MessageCircle, ShieldCheck, Zap, Settings2, Rocket, Play, Home, Headphones,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { LINKS } from "@/config/links";
 import robot from "@/assets/robot.png";
+import destaques from "@/assets/recursos-ultra-pro-em-destaque.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -38,8 +39,6 @@ const features = [
   { icon: MapPin, t: "Extrator Google / Google Maps", d: "Extraia dados de empresas." },
   { icon: Bot, t: "Atendimento com IA", d: "Inteligência artificial no WhatsApp." },
 ];
-
-const gallery = ["Painel Geral", "Campanhas", "Respostas Automáticas", "Filtro de Números", "Publicador de Status", "Capturador de Grupos", "Aquecedor de Contas", "Relatórios de Campanhas", "Extrator do Google Maps", "Atendimento com IA"];
 
 const steps = [
   { icon: Smartphone, t: "Conecte suas contas", d: "Adicione as contas e chips que vai usar." },
@@ -197,18 +196,16 @@ function Index() {
       </section>
 
       <section id="demonstracao" className="mx-auto max-w-7xl px-5 py-20">
-        <SectionTitle title="Veja o ULTRA PRO em ação" />
-        <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
-          {gallery.map((g, i) => (
-            <figure key={g} className="overflow-hidden rounded-xl border bg-card">
-              <div className="flex aspect-video flex-col items-center justify-center gap-1 bg-muted text-muted-foreground">
-                <ImageIcon className="h-6 w-6" aria-hidden /><span className="text-xs">Imagem em breve</span>
-              </div>
-              <figcaption className="flex items-center gap-2 p-2 text-xs font-semibold md:text-sm">
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-[10px] text-primary-foreground">{i + 1}</span>{g}
-              </figcaption>
-            </figure>
-          ))}
+        <h2 className="sr-only">Veja o ULTRA PRO em ação</h2>
+        <div className="overflow-x-auto rounded-2xl border border-border">
+          <img
+            src={destaques.url}
+            alt="As 10 ferramentas do ULTRA PRO em destaque: Painel Geral, Campanhas, Respostas Automáticas, Filtro de Números, Publicador de Status, Capturador de Grupos, Aquecedor de Contas, Relatórios de Campanhas, Extrator do Google Maps e Atendimento com IA."
+            width={1672}
+            height={941}
+            loading="lazy"
+            className="w-full min-w-[900px] md:min-w-0"
+          />
         </div>
       </section>
 
