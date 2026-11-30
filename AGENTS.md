@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Keep the product-value section in an isolated presentation component and its offer data in a browser-safe module so scoped commercial updates do not alter existing sections.
+- Keep real software screenshots in a dedicated CDN-backed manifest and gallery component, with campaigns featured first, to preserve surrounding sales sections and original source images.

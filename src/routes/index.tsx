@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProductValue } from "@/components/product-value";
+import { SoftwareGallery } from "@/components/software-gallery";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { LINKS } from "@/config/links";
 import robot from "@/assets/robot.png";
@@ -282,6 +283,8 @@ function Index() {
           />
         </div>
       </section>
+
+      <SoftwareGallery />
 
       <section id="oferta" className="bg-hero px-5 py-20 text-deep-foreground">
         <div className="mx-auto max-w-xl rounded-3xl border border-deep-foreground/20 bg-deep-foreground/5 p-8 text-center shadow-glow md:p-12">
