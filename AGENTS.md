@@ -31,3 +31,5 @@ use the editor.
 
 - Keep the product-value section in an isolated presentation component and its offer data in a browser-safe module so scoped commercial updates do not alter existing sections.
 - Keep real software screenshots in a dedicated CDN-backed manifest and gallery component, with campaigns featured first, to preserve surrounding sales sections and original source images.
+- Reuse SalesCta for purchase prompts and the shared annual offer module for price displays; mobile offer navigation points to the on-page offer rather than inventing a checkout destination.
+- Customer testimonials render only from authorized client-provided entries; an empty collection must produce no visible testimonial section.

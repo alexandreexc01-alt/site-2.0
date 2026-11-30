@@ -2,11 +2,17 @@ import { useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import {
   Megaphone, Smartphone, MessageSquareReply, Filter, CircleDot, Users, Flame, BarChart3, MapPin,
-  Bot, Check, MessageCircle, ShieldCheck, Zap, Settings2, Rocket, Play, Home, Headphones,
+  Bot, Check, MessageCircle, ShieldCheck, Settings2, Rocket, Play, Home, Headphones, ArrowRight,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProductValue } from "@/components/product-value";
 import { SoftwareGallery } from "@/components/software-gallery";
+import { SalesCta as Cta } from "@/components/sales-cta";
+import { SalesBenefits } from "@/components/sales-benefits";
+import { MobileOffer } from "@/components/mobile-offer";
+import { CustomerTestimonials } from "@/components/customer-testimonials";
+import { softwareScreenshots } from "@/lib/software-screenshots";
+import { formatOfferPrice, PRODUCT_OFFER, productSavings } from "@/lib/product-offer";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { LINKS } from "@/config/links";
 import robot from "@/assets/robot.png";
@@ -17,10 +23,10 @@ import capa from "@/assets/ultrabot-capa.jpg.asset.json";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "ULTRA PRO — Automação de campanhas no WhatsApp" },
-      { name: "description", content: "ULTRA PRO: campanhas, múltiplos chips, respostas automáticas e IA no WhatsApp. De R$ 450 por R$ 150/ano, sem mensalidade." },
-      { property: "og:title", content: "ULTRA PRO — Automação de campanhas no WhatsApp" },
-      { property: "og:description", content: "De R$ 450 por R$ 150 por ano. Sem mensalidade." },
+      { title: "ULTRA PRO — Campanhas de mensagens em massa no WhatsApp" },
+      { name: "description", content: "Organize contatos e gerencie campanhas de mensagens em massa com o ULTRA PRO. Conheça o sistema real. R$ 150 por ano, sem mensalidade." },
+      { property: "og:title", content: "ULTRA PRO — Campanhas de mensagens em massa no WhatsApp" },
+      { property: "og:description", content: "Campanhas, contatos e automação em um software. Veja as capturas reais e a oferta de R$ 150 por ano, sem mensalidade." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -28,53 +34,44 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const buyHref = LINKS.compra || "#contato";
 const waHref = LINKS.whatsapp || "#contato";
 const ext = (h: string) => (h.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
 const features = [
-  { icon: Megaphone, t: "Gerenciamento de Campanhas", d: "Crie, organize e acompanhe seus disparos." },
-  { icon: Smartphone, t: "Múltiplas Contas e Chips", d: "Distribua envios entre várias contas." },
-  { icon: MessageSquareReply, t: "Respostas Automáticas", d: "Agilize o atendimento aos seus clientes." },
-  { icon: Filter, t: "Filtro de Números", d: "Filtre e organize suas listas." },
-  { icon: CircleDot, t: "Publicador de Status", d: "Publique status pelo software." },
-  { icon: Users, t: "Capturador de Grupos", d: "Capture e gerencie grupos." },
-  { icon: Flame, t: "Aquecedor de Contas", d: "Aqueça suas contas com o software." },
-  { icon: BarChart3, t: "Relatórios de Campanhas", d: "Acompanhe resultados e métricas." },
-  { icon: MapPin, t: "Extrator Google / Google Maps", d: "Extraia dados de empresas." },
-  { icon: Bot, t: "Atendimento com IA", d: "Inteligência artificial no WhatsApp." },
+  { icon: Megaphone, t: "Gerenciamento de Campanhas", d: "Organize seus envios em massa e acompanhe as campanhas." },
+  { icon: Smartphone, t: "Múltiplas Contas e Chips", d: "Reúna suas contas e distribua os envios com praticidade." },
+  { icon: MessageSquareReply, t: "Respostas Automáticas", d: "Reduza respostas repetitivas e agilize o atendimento." },
+  { icon: Filter, t: "Filtro de Números", d: "Prepare suas listas com mais organização antes dos envios." },
+  { icon: CircleDot, t: "Publicador de Status", d: "Centralize a publicação de status na sua rotina." },
+  { icon: Users, t: "Capturador de Grupos", d: "Reúna e organize os grupos pelo software." },
+  { icon: Flame, t: "Aquecedor de Contas", d: "Gerencie o aquecimento das contas em um só lugar." },
+  { icon: BarChart3, t: "Relatórios de Campanhas", d: "Consulte seus resultados para orientar as próximas campanhas." },
+  { icon: MapPin, t: "Extrator Google / Google Maps", d: "Organize sua pesquisa com dados de empresas." },
+  { icon: Bot, t: "Atendimento com IA", d: "Apoie o atendimento aos contatos com inteligência artificial." },
 ];
 
 const steps = [
   { icon: Smartphone, t: "Conecte suas contas", d: "Adicione as contas e chips que vai usar." },
   { icon: Settings2, t: "Configure suas estratégias", d: "Crie campanhas, respostas e filtros." },
-  { icon: Rocket, t: "Comece a vender mais", d: "Automatize e acompanhe os resultados." },
+  { icon: Rocket, t: "Envie e acompanhe", d: "Inicie suas campanhas e consulte os relatórios." },
 ];
 
 const faqs = [
   { q: "O que é o ULTRA PRO?", a: "Um software para gerenciar campanhas e atendimento no WhatsApp: múltiplas contas e chips, respostas automáticas, filtros de números, status, grupos, aquecimento de contas, relatórios, extração do Google / Google Maps e atendimento com IA." },
-  { q: "Qual a forma de pagamento?", a: "Plano anual de R$ 150,00 por ano, sem mensalidade. O valor normal é R$ 450,00 — economia de R$ 300,00." },
+  { q: "Quanto custa o ULTRA PRO?", a: "Plano anual de R$ 150,00 por ano, sem mensalidade. O valor normal é R$ 450,00 — economia de R$ 300,00." },
   { q: "Tem mensalidade?", a: "Não. Você paga uma vez por ano." },
-  { q: "Como faço para contratar?", a: "Clique em “Quero aproveitar a promoção”. Dúvidas? Fale com a equipe pelo WhatsApp." },
+  { q: "Como faço para contratar?", a: "Escolha a oferta anual e use o botão “Quero aproveitar a promoção”. Para confirmar as condições de pagamento e contratação, fale com a equipe pelo WhatsApp." },
   { q: "Posso enviar para qualquer número?", a: "As campanhas devem ser destinadas a contatos que autorizaram o recebimento, conforme as regras do WhatsApp." },
   { q: "Como recebo suporte?", a: "Fale com nossa equipe pelo botão de WhatsApp nesta página." },
 ];
 
-function Cta({ className = "" }: { className?: string }) {
-  return (
-    <Button asChild variant="cta" size="lg" className={`h-14 rounded-full px-8 text-base ${className}`}>
-      <a href={buyHref} {...ext(buyHref)}>QUERO APROVEITAR A PROMOÇÃO</a>
-    </Button>
-  );
-}
-
 function Logo() {
   return (
-    <span className="flex items-center gap-2">
-      <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand"><Bot className="h-6 w-6" aria-hidden /></span>
+    <span className="flex shrink-0 items-center gap-2">
+      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand"><Bot className="h-6 w-6" aria-hidden /></span>
       <span className="leading-none">
-        <span className="font-display text-2xl font-extrabold">ULTRA <span className="text-accent">PRO</span></span>
-        <span className="block text-xs opacity-70">Automação para WhatsApp</span>
+        <span className="font-display text-xl font-extrabold">ULTRA <span className="text-accent">PRO</span></span>
+        <span className="block text-[10px] opacity-70">Automação para WhatsApp</span>
       </span>
     </span>
   );
@@ -89,31 +86,6 @@ function SectionTitle({ title, sub }: { title: string; sub?: string }) {
         <span className="hidden h-0.5 w-16 bg-accent sm:block" />
       </div>
       {sub && <p className="mt-2 text-muted-foreground">{sub}</p>}
-    </div>
-  );
-}
-
-function Mockup() {
-  return (
-    <div className="relative rounded-2xl border-4 border-deep-foreground/30 bg-card p-0 shadow-glow md:-rotate-2" aria-hidden>
-      <div className="rounded-t-xl bg-brand px-4 py-2 text-sm font-semibold text-primary-foreground">ULTRA PRO</div>
-      <div className="grid grid-cols-5 gap-2 bg-primary/90 px-3 py-3 text-primary-foreground">
-        {features.map(({ icon: Icon, t }) => (
-          <div key={t} className="flex flex-col items-center gap-1 text-center text-[9px] leading-tight"><Icon className="h-4 w-4" />{t.split(" ")[0]}</div>
-        ))}
-      </div>
-      <div className="space-y-2 p-4">
-        {[0, 1, 2].map((i) => (
-          <div key={i} className="flex items-center gap-3 rounded-lg border border-accent/50 p-2">
-            <MessageCircle className="h-5 w-5 text-accent" />
-            <div className="h-2 flex-1 rounded bg-muted" />
-            <div className="h-2 w-10 rounded bg-accent/60" />
-          </div>
-        ))}
-      </div>
-      <div className="absolute -bottom-8 -right-6 flex h-24 w-24 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-cta">
-        <MessageCircle className="h-12 w-12" />
-      </div>
     </div>
   );
 }
@@ -142,16 +114,16 @@ function VideoShowcase() {
             onPlay={() => setPlaying(true)}
           />
           {!playing && (
-            <button
+            <Button variant="ghost"
               type="button"
               onClick={start}
               aria-label="Assistir ao vídeo de apresentação do ULTRA PRO"
-              className="absolute inset-0 flex items-center justify-center bg-deep/55 transition hover:bg-deep/35"
+              className="absolute inset-0 flex h-full w-full items-center justify-center rounded-none bg-deep/55 p-0 transition hover:bg-deep/35"
             >
               <span className="flex h-20 w-20 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-cta">
                 <Play className="ml-1 h-9 w-9" aria-hidden />
               </span>
-            </button>
+            </Button>
           )}
         </div>
       </div>
@@ -161,9 +133,10 @@ function VideoShowcase() {
 
 function Index() {
   return (
-    <main className="min-h-screen">
+    <main id="conteudo" className="min-h-screen pb-20 md:pb-0">
+      <a href="#inicio" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-deep focus:p-4 focus:text-deep-foreground">Ir para o conteúdo</a>
       <header className="bg-hero text-deep-foreground">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5">
+        <nav aria-label="Navegação principal" className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-5">
           <Logo />
           <div className="hidden items-center gap-7 text-sm lg:flex">
             <a href="#inicio" className="flex items-center gap-1 hover:text-accent"><Home className="h-4 w-4" aria-hidden />Início</a>
@@ -172,52 +145,48 @@ function Index() {
             <a href="#faq" className="hover:text-accent">FAQ</a>
             <a href="#contato" className="hover:text-accent">Contato</a>
           </div>
-          <Button asChild variant="cta" size="sm" className="rounded-full"><a href={waHref} {...ext(waHref)}><MessageCircle aria-hidden />Falar no WhatsApp</a></Button>
+          <Button asChild variant="cta" size="sm" className="shrink-0 rounded-lg"><a href={waHref} {...ext(waHref)} aria-label="Falar no WhatsApp"><MessageCircle aria-hidden /><span className="hidden sm:inline">Falar no WhatsApp</span></a></Button>
         </nav>
-        <section id="inicio" className="mx-auto max-w-7xl px-5 pb-24 pt-10">
-          <div className="mx-auto max-w-5xl text-center">
-            <span className="inline-flex items-center gap-2 text-sm font-bold text-accent"><Megaphone className="h-5 w-5" aria-hidden /> ULTRA PRO</span>
-            <h1 className="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl md:text-5xl">
-              POTENCIALIZE SEUS RESULTADOS COM <span className="text-accent">CAMPANHAS DE MENSAGENS EM MASSA.</span>
-            </h1>
-            <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-deep-foreground/85 md:text-lg">Gerencie e envie campanhas de mensagens em massa no WhatsApp com praticidade. Centralize ferramentas e organize contatos, com recursos complementares que apoiam seus envios em escala.</p>
-            <p className="mx-auto mt-3 max-w-3xl text-sm text-deep-foreground/70">Envios destinados a contatos que autorizaram o recebimento, conforme as regras do WhatsApp.</p>
-            <Cta className="mt-7 h-auto min-h-14 max-w-full whitespace-normal py-3 text-center" />
-          </div>
-          <div className="mt-12 grid items-center gap-14 border-t border-primary-glow/30 pt-10 lg:grid-cols-2">
-          <div>
-            <span className="inline-block rounded-full bg-accent px-4 py-1 text-sm font-bold text-accent-foreground">10 ferramentas em um só software</span>
-            <h2 className="mt-6 text-2xl font-extrabold leading-tight md:text-3xl">
-              Venda mais no <span className="text-accent">WhatsApp</span> no piloto automático
-            </h2>
-            <p className="mt-6 max-w-lg text-lg opacity-85">Dispare campanhas, responda clientes, aqueça contas e capture contatos — tudo pelo <strong>ULTRA PRO</strong>.</p>
-            <div className="mt-8 flex flex-wrap gap-4">
+        <section id="inicio" className="mx-auto max-w-7xl px-5 pb-12 pt-8 md:pt-10">
+          <div className="mx-auto max-w-4xl text-center">
+            <p className="text-sm font-semibold text-accent">Campanhas de mensagens em massa no WhatsApp</p>
+            <h1 className="mt-3 font-display text-5xl font-extrabold text-deep-foreground md:text-6xl">ULTRA <span className="text-accent">PRO</span></h1>
+            <h2 className="mt-5 text-2xl font-bold leading-tight md:text-3xl">POTENCIALIZE SEUS RESULTADOS COM <span className="text-accent">CAMPANHAS DE MENSAGENS EM MASSA.</span></h2>
+            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-deep-foreground/85">Menos tarefas repetidas, mais organização. Gerencie campanhas, reúna contatos e automatize sua rotina com ferramentas que apoiam seus envios em escala.</p>
+            <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Cta />
-              <Button asChild variant="glass" size="lg" className="h-14 rounded-full px-6"><a href="#demonstracao"><Play aria-hidden />Ver demonstração</a></Button>
+              <Button asChild variant="glass" size="lg" className="h-14 rounded-lg px-5"><a href="#funcionalidades">Conhecer as funcionalidades <ArrowRight aria-hidden /></a></Button>
             </div>
-            <div className="mt-10 grid max-w-lg grid-cols-2 gap-4 text-sm sm:grid-cols-4">
-              {[[Zap, "Mais produtividade"], [BarChart3, "Relatórios de campanhas"], [ShieldCheck, "Sem mensalidade"], [Headphones, "Equipe no WhatsApp"]].map(([I, l]) => {
-                const Icon = I as typeof Zap;
-                return <div key={l as string} className="flex items-center gap-2 opacity-90"><Icon className="h-5 w-5 shrink-0 text-accent" aria-hidden />{l as string}</div>;
-              })}
-            </div>
+            <p className="mt-4 text-sm"><strong className="text-accent">{formatOfferPrice(PRODUCT_OFFER.annualPrice)} por ano</strong><span className="mx-2 text-deep-foreground/50" aria-hidden>·</span>Sem mensalidade</p>
           </div>
-          <Mockup />
+          <div className="mx-auto mt-9 max-w-4xl">
+            <a href="#por-dentro" className="block overflow-hidden rounded-lg border border-primary-glow/50 shadow-glow" aria-label="Conhecer as capturas reais do ULTRA PRO">
+              <img src={softwareScreenshots[0]?.url} alt="Tela real de gerenciamento de campanhas do ULTRA PRO" width={1838} height={1094} fetchPriority="high" className="aspect-[1838/1094] w-full object-contain" />
+            </a>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-deep-foreground/75">
+              <span className="flex items-center gap-2"><Megaphone className="h-4 w-4 text-accent" aria-hidden />Campanhas em massa</span>
+              <span className="flex items-center gap-2"><Smartphone className="h-4 w-4 text-accent" aria-hidden />Múltiplas contas</span>
+              <span className="flex items-center gap-2"><BarChart3 className="h-4 w-4 text-accent" aria-hidden />Relatórios</span>
+            </div>
+            <p className="mt-4 text-center text-xs leading-relaxed text-deep-foreground/65">Campanhas para contatos que autorizaram o recebimento, conforme as regras do WhatsApp.</p>
           </div>
         </section>
       </header>
 
+      <SalesBenefits />
+
       <section id="funcionalidades" className="mx-auto max-w-7xl px-5 py-20">
-        <SectionTitle title="Conheça cada ferramenta" sub="Tudo o que você precisa para automatizar seu WhatsApp." />
+        <SectionTitle title="Campanhas no centro. Ferramentas ao seu lado." sub="Conheça cada ferramenta do ULTRA PRO e o que ela facilita na sua rotina." />
         <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
           {features.map(({ icon: Icon, t, d }) => (
-            <div key={t} className="rounded-2xl border bg-card p-5 text-center transition hover:-translate-y-1 hover:shadow-glow">
-              <Icon className="mx-auto h-8 w-8 text-primary" aria-hidden />
+            <div key={t} className={`rounded-lg border bg-card p-4 text-left transition motion-safe:hover:-translate-y-1 hover:shadow-glow ${t === "Gerenciamento de Campanhas" ? "border-primary ring-1 ring-primary/20" : ""}`}>
+              <Icon className="h-8 w-8 text-primary" aria-hidden />
               <h3 className="mt-3 text-sm font-bold md:text-base">{t}</h3>
               <p className="mt-1 text-xs text-muted-foreground md:text-sm">{d}</p>
             </div>
           ))}
         </div>
+        <div className="mt-9 text-center"><Cta /></div>
         <p className="mt-8 flex items-center justify-center gap-2 text-center text-sm text-muted-foreground">
           <ShieldCheck className="h-4 w-4 shrink-0 text-primary" aria-hidden />
           Campanhas destinadas a contatos que autorizaram o recebimento, conforme as regras do WhatsApp.
@@ -286,18 +255,28 @@ function Index() {
 
       <SoftwareGallery />
 
-      <section id="oferta" className="bg-hero px-5 py-20 text-deep-foreground">
-        <div className="mx-auto max-w-xl rounded-3xl border border-deep-foreground/20 bg-deep-foreground/5 p-8 text-center shadow-glow md:p-12">
-          <span className="rounded-full bg-accent px-4 py-1 text-sm font-bold text-accent-foreground">OFERTA ESPECIAL</span>
-          <p className="mt-6 text-lg opacity-70">DE <s>R$ 450,00</s> POR APENAS</p>
-          <p className="font-display text-6xl font-extrabold">R$ 150<span className="text-2xl">,00</span></p>
-          <p className="mt-1 opacity-80">por ano</p>
-          <ul className="mx-auto mt-8 max-w-xs space-y-3 text-left">
-            {["Pagamento anual", "SEM MENSALIDADE", "Economia de R$ 300,00"].map((v) => (
-              <li key={v} className="flex items-center gap-3 font-semibold"><Check className="h-5 w-5 text-accent" aria-hidden />{v}</li>
-            ))}
-          </ul>
-          <Cta className="mt-10 w-full" />
+      <CustomerTestimonials />
+
+      <section id="oferta" aria-labelledby="offer-title" className="bg-hero text-deep-foreground">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:grid-cols-2 md:py-20">
+          <div>
+            <p className="text-sm font-bold uppercase text-accent">Oferta especial · plano anual</p>
+            <h2 id="offer-title" className="mt-4 text-3xl font-extrabold md:text-4xl">Sua rotina de campanhas, em um só software.</h2>
+            <p className="mt-4 max-w-lg leading-relaxed text-deep-foreground/80">As ferramentas do ULTRA PRO reunidas para organizar contatos, gerenciar envios e acompanhar campanhas.</p>
+            <ul className="mt-7 space-y-4">
+              {["Gerenciamento de campanhas e múltiplas contas", "Respostas automáticas, filtros e organização", "Status, grupos e aquecimento de contas", "Relatórios, extração Google Maps e atendimento com IA"].map((item) => <li key={item} className="flex items-start gap-3 text-sm"><Check className="h-5 w-5 shrink-0 text-accent" aria-hidden />{item}</li>)}
+            </ul>
+            <p className="mt-7 flex items-center gap-2 text-sm text-deep-foreground/75"><Headphones className="h-5 w-5 text-accent" aria-hidden />Equipe disponível para contato pelo WhatsApp.</p>
+          </div>
+          <div className="flex flex-col justify-center border-t border-primary-glow/40 pt-8 md:border-l md:border-t-0 md:pl-10 md:pt-0">
+            <p className="text-base text-deep-foreground/65">De <s>{formatOfferPrice(PRODUCT_OFFER.previousPrice)}</s> por</p>
+            <p className="mt-3 font-display text-5xl font-extrabold text-accent sm:text-6xl">{formatOfferPrice(PRODUCT_OFFER.annualPrice)}</p>
+            <p className="mt-2 text-lg">por ano <span className="mx-2 text-primary-glow" aria-hidden>·</span><strong className="text-sm">SEM MENSALIDADE</strong></p>
+            <p className="mt-4 flex items-center gap-2 text-sm"><ShieldCheck className="h-5 w-5 text-accent" aria-hidden />Economia de {formatOfferPrice(productSavings)}</p>
+            <Cta className="mt-8 w-full" />
+            <Button asChild variant="glass" className="mt-3 h-12 rounded-lg"><a href={waHref} {...ext(waHref)}><MessageCircle aria-hidden />FALAR COM A EQUIPE</a></Button>
+            <p className="mt-4 text-center text-xs text-deep-foreground/65">Confirme as condições de pagamento com a equipe.</p>
+          </div>
         </div>
       </section>
 
@@ -312,13 +291,14 @@ function Index() {
             </AccordionItem>
           ))}
         </Accordion>
+        <div className="mt-8"><Cta /></div>
       </section>
 
       <section id="contato" className="mx-auto max-w-7xl px-5 pb-20">
         <div className="relative overflow-hidden rounded-3xl bg-accent p-8 text-accent-foreground md:p-12">
           <div className="max-w-md">
-            <h2 className="text-3xl font-bold">Pronto para automatizar seu WhatsApp?</h2>
-            <p className="mt-2 opacity-90">Fale com nossa equipe e leve seu negócio para o próximo nível.</p>
+            <h2 className="text-3xl font-bold">Pronto para organizar sua próxima campanha?</h2>
+            <p className="mt-2 opacity-90">Conheça as condições de contratação e tire suas dúvidas com a equipe do ULTRA PRO.</p>
             <Button asChild size="lg" variant="outline" className="mt-6 h-12 rounded-full border-0 px-6 font-bold">
               <a href={waHref} {...ext(waHref)}><MessageCircle className="text-accent" aria-hidden />Falar no WhatsApp</a>
             </Button>
@@ -337,6 +317,7 @@ function Index() {
           <p className="text-sm opacity-70">© {new Date().getFullYear()} ULTRA PRO. Todos os direitos reservados.</p>
         </div>
       </footer>
+      <MobileOffer />
     </main>
   );
 }

@@ -31,7 +31,7 @@ export function ProductValue() {
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {resourceGroups.map(({ title, icons, resources }) => (
             <article key={title} className="group rounded-lg border border-primary-glow/30 bg-primary-glow/5 p-5 transition duration-300 motion-safe:hover:-translate-y-1 hover:border-primary-glow/70 hover:shadow-glow">
-              <div className="flex h-28 items-center justify-center gap-2" aria-hidden>
+              <div className="flex h-20 items-center justify-center gap-2 md:h-28" aria-hidden>
                 {icons.map((Icon, index) => (
                   <div key={index} className={`product-value-icon ${index === 1 ? "product-value-icon-secondary" : ""}`}>
                     <Icon className="h-8 w-8" strokeWidth={1.6} />

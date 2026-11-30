@@ -101,7 +101,7 @@
   --ring: oklch(0.5 0.24 295);
   --deep: oklch(0.18 0.09 295);
   --deep-foreground: oklch(0.97 0.01 300);
-  --gradient-hero: radial-gradient(ellipse at 70% 10%, oklch(0.45 0.25 305 / 0.7), transparent 60%), linear-gradient(160deg, oklch(0.16 0.08 290), oklch(0.26 0.15 298));
+  --gradient-hero: linear-gradient(160deg, oklch(0.14 0.04 290), oklch(0.23 0.10 298));
   --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
   --shadow-glow: 0 20px 50px -15px oklch(0.5 0.24 295 / 0.55);
   --shadow-cta: 0 12px 34px -8px oklch(0.78 0.19 150 / 0.6);
@@ -132,7 +132,7 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
   body { font-family: var(--font-sans); }
   h1, h2, h3 { font-family: var(--font-display); }
 }
@@ -177,4 +177,10 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .product-value-icon { transition: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+@layer base {
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 }

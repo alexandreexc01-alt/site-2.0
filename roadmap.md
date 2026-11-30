@@ -5,3 +5,6 @@
 - [x] Parte 3 — destaque principal para campanhas de mensagens em massa, preservando conteúdo e demais seções
 - [x] Galeria “VEJA O ULTRA PRO POR DENTRO” com 11 capturas reais, campanhas em destaque e ampliação
 - [ ] Links de compra e WhatsApp (aguardando cliente, em src/config/links.ts)
+- [x] Revisão comercial: abertura, benefícios, oferta, confiança e chamadas de compra
+- [x] Revisão de acessibilidade, carregamento e funcionamento em computador, tablet e celular
+- [ ] Depoimentos reais (aguardando conteúdo autorizado do cliente; estrutura sem avaliações fictícias)
