@@ -5,19 +5,31 @@ Criar uma página de vendas moderna, profissional e responsiva para o software U
 
 ## Identidade visual
 - Cores predominantes: roxo, violeta e branco, com detalhes em verde.
-- Estética tecnológica, moderna e profissional.
-- Layout responsivo para computadores e celulares.
+- Estética premium e tecnológica: fundo escuro (preto/roxo), textos brancos, detalhes violeta neon e verde usado estrategicamente.
+- Brilhos neon discretos, animações suaves e efeitos ao rolar a página, sem exageros.
+- Layout responsivo e otimizado para computadores e celulares.
 - Usar o nome **ULTRA PRO** em toda a comunicação.
 
 ## Estrutura da página
-1. **Início:** apresentação do ULTRA PRO, proposta de valor clara e botão principal de compra.
-2. **Funcionalidades:** gerenciamento de campanhas; envio por múltiplas contas e chips; respostas automáticas; filtros e organização de números; publicação de status; captura e gerenciamento de grupos; aquecimento de contas; relatórios de campanhas; extração de dados do Google / Google Maps.
-3. **Inteligência artificial:** destacar o atendimento por inteligência artificial pelo WhatsApp, sem prometer recursos além dos informados.
-4. **Demonstração:** galeria com as capturas de tela reais do software fornecidas pelo cliente. Não substituir por imagens genéricas; se os arquivos não estiverem no repositório, solicitar que sejam adicionados.
-5. **Oferta especial:** apresentar com destaque a condição anual.
-6. **Vantagens:** pagamento anual, sem mensalidade e economia de R$ 300,00.
+1. **Início / Hero:** apresentação forte do ULTRA PRO, proposta de valor clara, visual premium e botão principal de compra.
+2. **Benefícios:** explicar de forma simples os benefícios e o valor do software.
+3. **Funcionalidades:** gerenciamento de campanhas; envio por múltiplas contas e chips; respostas automáticas; filtros e organização de números; publicação de status; captura e gerenciamento de grupos; aquecimento de contas; relatórios de campanhas; extração de dados do Google / Google Maps. Usar cards com ícones modernos, textos curtos e organização clara, sem excesso de texto.
+4. **Inteligência artificial:** destacar o atendimento por inteligência artificial pelo WhatsApp; incluir uma simulação visual de conversa apenas como ilustração, sem prometer capacidades não confirmadas.
+5. **Demonstração:** galeria com capturas de tela reais do software fornecidas pelo cliente, em imagens grandes e nítidas. Não substituir por imagens genéricas; se os arquivos não estiverem no repositório, solicitar que sejam adicionados.
+6. **Oferta especial:** seção de preço com R$ 450,00 riscado e R$ 150,00 destacado; reforçar que são R$ 150,00 por ano e não há mensalidade.
 7. **Perguntas frequentes:** explicar funcionalidades, contratação e pagamento sem inventar condições.
-8. **Contato:** botão para falar com a equipe pelo WhatsApp.
+8. **Contato:** botão para falar com a equipe pelo WhatsApp, destino configurável quando o número for fornecido.
+9. **Seção final de conversão:** chamada clara e persuasiva para aproveitar a oferta.
+
+## Elementos de navegação e conversão
+- Menu simples para navegar pelas seções.
+- Botões de compra em vários pontos da página.
+- Botão principal: **QUERO APROVEITAR A PROMOÇÃO**.
+- Botão secundário: **FALAR COM A EQUIPE**.
+- Botão flutuante do WhatsApp, configurável após receber o número.
+- FAQ e seção de benefícios para ajudar na decisão.
+- Animações leves e efeitos de scroll, com foco na legibilidade e desempenho.
+- Não inventar número de WhatsApp nem link de pagamento; deixar os destinos configuráveis.
 
 ## Oferta
 - De **R$ 450,00** por **R$ 150,00 por ano**.
