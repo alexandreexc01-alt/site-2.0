@@ -60,3 +60,13 @@ Criar uma página de vendas moderna, profissional e responsiva para o software U
 - CTA: **QUERO MEU ULTRA PRO**; reutilizar destino de compra já configurado, se houver.
 - Não duplicar os 10 cards existentes; não alterar vídeo, demais seções ou conteúdo já implementado. Não inventar recursos/promessas. Não publicar.
 - Implementar somente esta seção e mostrar no preview para revisão.
+
+
+## Parte 3 — Destaque principal para campanhas de mensagens em massa
+- Reforçar claramente que o propósito central do ULTRA PRO é facilitar o gerenciamento e o envio de campanhas de mensagens em massa.
+- Usar como frase principal, exatamente: **POTENCIALIZE SEUS RESULTADOS COM CAMPANHAS DE MENSAGENS EM MASSA.**
+- Dar destaque visual à frase em uma seção de chamada comercial/hero apropriada, com hierarquia tipográfica forte e visual premium tecnológico, mantendo identidade preto/roxo, violeta neon e detalhes verdes.
+- Complementar com texto curto que explique o valor: centralizar ferramentas, organizar contatos e gerenciar campanhas/envios em escala com praticidade. Evitar promessas de resultados garantidos.
+- Fazer campanhas e envio de mensagens em massa serem o foco mais evidente; as outras funcionalidades devem aparecer como ferramentas complementares que apoiam esse objetivo.
+- Preservar todo o conteúdo e seções já implementados. Não mexer nas demais áreas além do necessário para inserir/ajustar esse destaque, não inventar recursos, não criar links de pagamento/WhatsApp e não publicar.
+- Implementar apenas esta atualização e apresentar o preview para revisão.
