@@ -179,7 +179,7 @@ function Index() {
             <h1 className="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl md:text-5xl">
               POTENCIALIZE SEUS RESULTADOS COM <span className="text-accent">CAMPANHAS DE MENSAGENS EM MASSA.</span>
             </h1>
-            <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-deep-foreground/85 md:text-lg">Centralize suas ferramentas, organize contatos e gerencie campanhas e envios em escala com praticidade. Os demais recursos do ULTRA PRO complementam sua rotina de campanhas no WhatsApp.</p>
+            <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-deep-foreground/85 md:text-lg">Gerencie e envie campanhas de mensagens em massa no WhatsApp com praticidade. Centralize ferramentas e organize contatos, com recursos complementares que apoiam seus envios em escala.</p>
             <p className="mx-auto mt-3 max-w-3xl text-sm text-deep-foreground/70">Envios destinados a contatos que autorizaram o recebimento, conforme as regras do WhatsApp.</p>
             <Cta className="mt-7 h-auto min-h-14 max-w-full whitespace-normal py-3 text-center" />
           </div>
