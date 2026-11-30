@@ -2,4 +2,5 @@
 - [x] Imagem da seção "Veja o ULTRA PRO em ação" (enviada pelo cliente)
 - [x] Seção "CONHEÇA O ULTRA PRO NA PRÁTICA" com o vídeo ultrabot.mp4
 - [x] Parte 2 — seção de valorização abaixo do vídeo, com recursos agrupados, oferta anual e CTA
+- [x] Parte 3 — destaque principal para campanhas de mensagens em massa, preservando conteúdo e demais seções
 - [ ] Links de compra e WhatsApp (aguardando cliente, em src/config/links.ts)

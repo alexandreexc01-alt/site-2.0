@@ -173,12 +173,22 @@ function Index() {
           </div>
           <Button asChild variant="cta" size="sm" className="rounded-full"><a href={waHref} {...ext(waHref)}><MessageCircle aria-hidden />Falar no WhatsApp</a></Button>
         </nav>
-        <section id="inicio" className="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-24 pt-10 lg:grid-cols-2">
+        <section id="inicio" className="mx-auto max-w-7xl px-5 pb-24 pt-10">
+          <div className="mx-auto max-w-5xl text-center">
+            <span className="inline-flex items-center gap-2 text-sm font-bold text-accent"><Megaphone className="h-5 w-5" aria-hidden /> ULTRA PRO</span>
+            <h1 className="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl md:text-5xl">
+              POTENCIALIZE SEUS RESULTADOS COM <span className="text-accent">CAMPANHAS DE MENSAGENS EM MASSA.</span>
+            </h1>
+            <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed text-deep-foreground/85 md:text-lg">Centralize suas ferramentas, organize contatos e gerencie campanhas e envios em escala com praticidade. Os demais recursos do ULTRA PRO complementam sua rotina de campanhas no WhatsApp.</p>
+            <p className="mx-auto mt-3 max-w-3xl text-sm text-deep-foreground/70">Envios destinados a contatos que autorizaram o recebimento, conforme as regras do WhatsApp.</p>
+            <Cta className="mt-7 h-auto min-h-14 max-w-full whitespace-normal py-3 text-center" />
+          </div>
+          <div className="mt-12 grid items-center gap-14 border-t border-primary-glow/30 pt-10 lg:grid-cols-2">
           <div>
             <span className="inline-block rounded-full bg-accent px-4 py-1 text-sm font-bold text-accent-foreground">10 ferramentas em um só software</span>
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.05] md:text-6xl">
-              Venda mais no <span className="block text-accent md:text-7xl">WhatsApp</span> no piloto automático
-            </h1>
+            <h2 className="mt-6 text-2xl font-extrabold leading-tight md:text-3xl">
+              Venda mais no <span className="text-accent">WhatsApp</span> no piloto automático
+            </h2>
             <p className="mt-6 max-w-lg text-lg opacity-85">Dispare campanhas, responda clientes, aqueça contas e capture contatos — tudo pelo <strong>ULTRA PRO</strong>.</p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Cta />
@@ -192,6 +202,7 @@ function Index() {
             </div>
           </div>
           <Mockup />
+          </div>
         </section>
       </header>
 
