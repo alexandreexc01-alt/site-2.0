@@ -7,13 +7,14 @@ Criar uma página de vendas moderna, profissional e responsiva para o software U
 - Cores predominantes: roxo, violeta e branco, com detalhes em verde.
 - Estética premium e tecnológica: fundo escuro (preto/roxo), textos brancos, detalhes violeta neon e verde usado estrategicamente.
 - Brilhos neon discretos, animações suaves e efeitos ao rolar a página, sem exageros.
+- Cards de funcionalidades com ilustrações 3D/tech exclusivas em vez de fotos ou placeholders. Os desenhos devem simbolizar claramente cada função, ser uniformes no estilo, e ter animações hover suaves, sem prejudicar performance.
 - Layout responsivo e otimizado para computadores e celulares.
 - Usar o nome **ULTRA PRO** em toda a comunicação.
 
 ## Estrutura da página
 1. **Início / Hero:** apresentação forte do ULTRA PRO, proposta de valor clara, visual premium e botão principal de compra.
 2. **Benefícios:** explicar de forma simples os benefícios e o valor do software.
-3. **Funcionalidades:** gerenciamento de campanhas; envio por múltiplas contas e chips; respostas automáticas; filtros e organização de números; publicação de status; captura e gerenciamento de grupos; aquecimento de contas; relatórios de campanhas; extração de dados do Google / Google Maps. Usar cards com ícones modernos, textos curtos e organização clara, sem excesso de texto.
+3. **Funcionalidades:** gerenciamento de campanhas; envio por múltiplas contas e chips; respostas automáticas; filtros e organização de números; publicação de status; captura e gerenciamento de grupos; aquecimento de contas; relatórios de campanhas; extração de dados do Google / Google Maps. Usar cards com textos curtos e organização clara, sem excesso de texto. **Substituir os 10 placeholders “Imagem em breve” por ilustrações/desenhos exclusivos (não fotografias), um por recurso, em estilo 3D/tech ou vetor 3D, com roxo/violeta neon, verde e branco, fundo escuro, brilho sutil e aparência consistente.**
 4. **Inteligência artificial:** destacar o atendimento por inteligência artificial pelo WhatsApp; incluir uma simulação visual de conversa apenas como ilustração, sem prometer capacidades não confirmadas.
 5. **Demonstração:** galeria com capturas de tela reais do software fornecidas pelo cliente, em imagens grandes e nítidas. Não substituir por imagens genéricas; se os arquivos não estiverem no repositório, solicitar que sejam adicionados.
 6. **Oferta especial:** seção de preço com R$ 450,00 riscado e R$ 150,00 destacado; reforçar que são R$ 150,00 por ano e não há mensalidade.
