@@ -5,6 +5,7 @@ import {
   Bot, Check, MessageCircle, ShieldCheck, Zap, Settings2, Rocket, Play, Home, Headphones,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ProductValue } from "@/components/product-value";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { LINKS } from "@/config/links";
 import robot from "@/assets/robot.png";
@@ -226,6 +227,8 @@ function Index() {
           </div>
         </div>
       </section>
+
+      <ProductValue />
 
       <section className="bg-secondary py-20">
         <div className="mx-auto max-w-7xl px-5">

@@ -140,3 +140,41 @@
 @utility bg-brand { background: var(--gradient-primary); }
 @utility shadow-glow { box-shadow: var(--shadow-glow); }
 @utility shadow-cta { box-shadow: var(--shadow-cta); }
+
+/* Illustrated resource pairs, scoped to the product-value section. */
+.product-value-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  border: 1px solid var(--primary-glow);
+  border-radius: 16px;
+  background: var(--gradient-primary);
+  color: var(--primary-foreground);
+  box-shadow: 0 6px 0 color-mix(in oklch, var(--primary) 50%, var(--deep)), var(--shadow-glow);
+  transform: rotate(-9deg) translateY(-5px);
+  transition: transform 300ms ease;
+}
+.product-value-icon-secondary {
+  width: 52px;
+  height: 52px;
+  border-color: var(--accent);
+  background: var(--deep);
+  color: var(--accent);
+  box-shadow: 0 5px 0 color-mix(in oklch, var(--accent) 25%, var(--deep));
+  transform: rotate(9deg) translateY(12px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #produto-completo .group:hover .product-value-icon {
+    transform: rotate(-4deg) translateY(-9px);
+  }
+  #produto-completo .group:hover .product-value-icon-secondary {
+    transform: rotate(4deg) translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-value-icon { transition: none; }
+}

@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the product-value section in an isolated presentation component and its offer data in a browser-safe module so scoped commercial updates do not alter existing sections.
