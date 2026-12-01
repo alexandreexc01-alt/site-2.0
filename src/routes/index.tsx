@@ -22,13 +22,19 @@ import capa from "@/assets/ultrabot-capa.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    links: [
+      { rel: "canonical", href: "https://alex-software-pro.lovable.app/" },
+    ],
     meta: [
       { title: "ULTRA PRO — Campanhas de mensagens em massa no WhatsApp" },
       { name: "description", content: "Organize contatos e gerencie campanhas de mensagens em massa com o ULTRA PRO. Conheça o sistema real. R$ 150 por ano, sem mensalidade." },
       { property: "og:title", content: "ULTRA PRO — Campanhas de mensagens em massa no WhatsApp" },
       { property: "og:description", content: "Campanhas, contatos e automação em um software. Veja as capturas reais e a oferta de R$ 150 por ano, sem mensalidade." },
       { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://alex-software-pro.lovable.app/" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: "ULTRA PRO — Campanhas de mensagens em massa no WhatsApp" },
+      { name: "twitter:description", content: "Organize contatos e gerencie campanhas de mensagens em massa com o ULTRA PRO. Conheça o sistema real. R$ 150 por ano, sem mensalidade." },
     ],
   }),
   component: Index,
