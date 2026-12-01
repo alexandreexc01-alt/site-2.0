@@ -157,7 +157,7 @@ function Index() {
         <SectionTitle title="Campanhas no centro. Ferramentas ao seu lado." sub="Conheça cada ferramenta do ULTRA PRO e o que ela facilita na sua rotina." />
         <div className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-5">
           {features.map(({ icon: Icon, t, d }) => (
-            <div key={t} className={`rounded-lg border bg-card p-4 text-left transition motion-safe:hover:-translate-y-1 hover:shadow-glow ${t === "Gerenciamento de Campanhas" ? "border-primary ring-1 ring-primary/20" : ""`}>
+            <div key={t} className={`rounded-lg border bg-card p-4 text-left transition motion-safe:hover:-translate-y-1 hover:shadow-glow ${t === "Gerenciamento de Campanhas" ? "border-primary ring-1 ring-primary/20" : ""}`}>
               <Icon className="h-8 w-8 text-primary" aria-hidden />
               <h3 className="mt-3 text-sm font-bold md:text-base">{t}</h3>
               <p className="mt-1 text-xs text-muted-foreground md:text-sm">{d}</p>
